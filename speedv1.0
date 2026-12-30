@@ -1,0 +1,83 @@
+-- SPEED | Light Speed GUI
+-- Place in StarterPlayerScripts
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local MAX_SPEED = 299792458
+local DEFAULT_SPEED = 16
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Speed"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(240, 180)
+frame.Position = UDim2.new(0.5, -120, 0.5, -90)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 35)
+title.BackgroundTransparency = 1
+title.Text = "tomik🩷"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextSize = 22
+title.Parent = frame
+
+local speedBox = Instance.new("TextBox")
+speedBox.Size = UDim2.new(0.85, 0, 0, 35)
+speedBox.Position = UDim2.new(0.075, 0, 0, 45)
+speedBox.PlaceholderText = "Enter speed"
+speedBox.Text = "299792458"
+speedBox.TextSize = 16
+speedBox.Parent = frame
+
+local enable = Instance.new("TextButton")
+enable.Size = UDim2.new(0.85, 0, 0, 35)
+enable.Position = UDim2.new(0.075, 0, 0, 90)
+enable.Text = "ENABLE SPEED"
+enable.TextSize = 16
+enable.Parent = frame
+
+local reset = Instance.new("TextButton")
+reset.Size = UDim2.new(0.85, 0, 0, 30)
+reset.Position = UDim2.new(0.075, 0, 0, 135)
+reset.Text = "RESET SPEED"
+reset.Parent = frame
+
+local speed = DEFAULT_SPEED
+
+local function applySpeed()
+    local character = player.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        humanoid.WalkSpeed = speed
+    end
+end
+
+enable.MouseButton1Click:Connect(function()
+    local value = tonumber(speedBox.Text)
+    if value then
+        speed = math.clamp(value, 0, MAX_SPEED)
+        applySpeed()
+    end
+end)
+
+reset.MouseButton1Click:Connect(function()
+    speed = DEFAULT_SPEED
+    speedBox.Text = "16"
+    applySpeed()
+end)
+
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+    applySpeed()
+end)
